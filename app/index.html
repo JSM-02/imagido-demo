@@ -2,7 +2,7 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1ToYfKdBbVWzFjhfa2DIHMJhEWYWUULtWhhwsnSU7i4=' 'wasm-unsafe-eval'; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; frame-src about: blob: data:; object-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uxMuFsXeJad+SLZgAVdpjQcXByts26pt74ziJsj6JLw=' 'wasm-unsafe-eval'; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; frame-src about: blob: data:; object-src 'none'; form-action 'none'; base-uri 'none'">
     <meta name="referrer" content="no-referrer">
     <meta name="description" content="여행 사진을 내 미니어처 지도 위에 놓고, 펭귄으로 걸어 다니며 친구 지도에 놀러 가는 앱. 출시 전 웹 체험판(서버 없이 이 브라우저 안에서만 돌아요)">
     <meta property="og:type" content="website">
@@ -34,13 +34,31 @@
         flex: 1;
       }
     </style>
-  <link rel="icon" href="/imagido-demo/app/favicon.ico"/></head>
+  <link rel="icon" href="/imagido-demo/app/favicon.ico"/>  <style id="boot-style">
+      html, body { background: #5AA6D8; }
+      #boot { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #fff; }
+      #boot img { width: 200px; height: auto; }
+      #boot .spin { width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.35); border-top-color: #fff;
+        animation: boot-spin 0.9s linear infinite; }
+      #boot .msg { font-size: 15px; font-weight: 600; }
+      #boot .slow { font-size: 13px; color: #E3F0FA; opacity: 0; animation: boot-show 0.4s ease 6s forwards; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @keyframes boot-show { to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { #boot .spin { animation: none; } }
+    </style>
+  </head>
 
   <body>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
-    <div id="root"></div>
-  <script src="/imagido-demo/app/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/imagido-demo/app/_expo/static/js/web/__common-f4ed6e5ffedb6adfc8d0059ba93d40df.js" defer></script><script src="/imagido-demo/app/_expo/static/js/web/entry-91db1c59f9bbcf493058faabc16a327e.js" defer></script>
+    <div id="root"><div id="boot" role="status" aria-live="polite">
+      <img src="/imagido-demo/app/boot-title.png" alt="이미지도">
+      <div class="spin" aria-hidden="true"></div>
+      <div class="msg">불러오는 중</div>
+      <div class="slow">처음 열 때는 조금 걸려요</div>
+    </div></div>
+  <script src="/imagido-demo/app/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/imagido-demo/app/_expo/static/js/web/__common-9cb46bff2479025fe2cafe19b693f85b.js" defer></script><script src="/imagido-demo/app/_expo/static/js/web/entry-91db1c59f9bbcf493058faabc16a327e.js" defer></script>
 </body>
 </html>
